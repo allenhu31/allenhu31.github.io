@@ -3,6 +3,10 @@
         {
             "image": "",
             "category": "case-studies",
+            "id": "hybrid-network-incident",
+            "date": "2023-02",
+            "dateLabel": "Feb–Jun 2023",
+            "experienceCompany": "China Resources Gas Runzhi Technology",
             "title": "From the Office Network to the Data Center and Public Cloud: Troubleshooting a Hybrid Network",
             "bodyText": "A 2023 incident investigation across two MPLS carriers, a data center handoff, and a shared public-cloud ingress firewall.",
             "links": [
@@ -21,6 +25,10 @@
         {
             "image": "",
             "category": "case-studies",
+            "id": "mac-flapping-hsrp",
+            "date": "2011",
+            "dateLabel": "2009–2011",
+            "experienceCompany": "China Digital",
             "title": "MAC Flapping and HSRP Instability on Core Switches",
             "bodyText": "- Production incident case involving MAC address flapping, HSRP state transitions, high CPU, and Layer 2 loop isolation.\n- Focus: STP, HSRP, core switching, incident response, and post-incident optimization.\n",
             "links": [
@@ -31,6 +39,10 @@
         {
             "image": "",
             "category": "case-studies",
+            "id": "cisco-nexus-cloud",
+            "date": "2014-04",
+            "dateLabel": "Apr 2014",
+            "experienceCompany": "CNlink",
             "title": "Cisco Nexus-Based Cloud Network Operations",
             "bodyText": "- Operating and troubleshooting a large-scale Cisco Nexus cloud network built with Nexus 7018, Nexus 5545, Nexus 2048, vPC, FEX, and VRF.\n- Focus: production change risk, software defects, and architecture stability.\n",
             "links": [

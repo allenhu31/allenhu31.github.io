@@ -166,7 +166,14 @@
 
   const createPortfolioCard = (item) => {
     const card = portfolioElement("article", "portfolio-card");
-    card.append(portfolioElement("h3", "portfolio-card__title", item.title));
+    const heading = portfolioElement("h3", "portfolio-card__title", item.title);
+    if (item.id) {
+      card.id = "case-" + item.id;
+      card.tabIndex = -1;
+      heading.id = card.id + "-title";
+      card.setAttribute("aria-labelledby", heading.id);
+    }
+    card.append(heading);
 
     const body = item.bodyText.trim();
     if (body.startsWith("- ")) {
@@ -196,13 +203,32 @@
   };
 
   let portfolioRequested = false;
+  let experienceCases = [];
+
+  const mountExperienceCaseLinks = () => {
+    for (const body of document.querySelectorAll("#experience + .section-content-container .body-container")) {
+      if (body.querySelector(".experience-case-links")) continue;
+      const company = body.querySelector("h4")?.textContent.trim();
+      const cases = experienceCases.filter((item) => item.experienceCompany === company);
+      if (!cases.length) continue;
+      const links = portfolioElement("p", "experience-case-links", "Related case: ");
+      cases.forEach((item, index) => {
+        if (index) links.append(" · ");
+        const link = portfolioElement("a", "", item.title);
+        link.href = "#case-" + item.id;
+        links.append(link);
+      });
+      body.append(links);
+    }
+  };
+
   const mountPortfolio = () => {
     const legacy = document.getElementById("projects")?.nextElementSibling;
     if (!legacy?.matches(".section-content-container")) return false;
     if (portfolioRequested) return true;
     portfolioRequested = true;
 
-    fetch("/profile/projects.json?v=grouped-1")
+    fetch("/profile/projects.json?v=timeline-1")
       .then((response) => {
         if (!response.ok) throw new Error("Portfolio data unavailable");
         return response.json();
@@ -216,14 +242,31 @@
           const heading = portfolioElement("h2", "portfolio-group__heading", label);
           heading.id = "portfolio-" + key;
           section.setAttribute("aria-labelledby", heading.id);
-          const grid = portfolioElement("div", "portfolio-group__grid");
-          for (const item of items) grid.append(createPortfolioCard(item));
-          section.append(heading, grid);
+          if (key === "case-studies") {
+            const timeline = portfolioElement("ol", "case-timeline");
+            for (const item of items.sort((a, b) => (b.date || "").localeCompare(a.date || ""))) {
+              const row = portfolioElement("li", "case-timeline__item");
+              row.append(portfolioElement("span", "case-timeline__date", item.dateLabel || "Date not recorded"), createPortfolioCard(item));
+              timeline.append(row);
+            }
+            section.append(heading, timeline);
+            experienceCases = items.filter((item) => item.id && item.experienceCompany);
+          } else {
+            const grid = portfolioElement("div", "portfolio-group__grid");
+            for (const item of items) grid.append(createPortfolioCard(item));
+            section.append(heading, grid);
+          }
           collection.append(section);
         }
         if (!collection.children.length) return;
         legacy.after(collection);
         legacy.classList.add("portfolio-legacy");
+        mountExperienceCaseLinks();
+        const experience = document.getElementById("experience")?.parentElement;
+        if (experience) new MutationObserver(mountExperienceCaseLinks).observe(experience, { childList: true, subtree: true });
+        if (window.location.hash.startsWith("#case-")) {
+          document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
+        }
       })
       .catch(() => { /* Leave the original list available if the grouped data fails. */ });
 
