@@ -37,6 +37,15 @@
         },
         {
             "image": "",
+            "title": "Country Garden SD-WAN Upgrade Across 200+ Regions",
+            "bodyText": "- Project Lead · Mar–Jun 2021. Redesigned WAN connectivity for Cisco TelePresence and other office applications.\n- Migrated 142 carrier links to SD-WAN, reducing monthly bandwidth rental costs by RMB 235,000.\n",
+            "links": [
+                { "text": "View Project", "href": "https://allenhu31.github.io/work/country-garden-sd-wan-upgrade/" }
+            ],
+            "tags": ["SD-WAN", "BGP", "WAN Migration"]
+        },
+        {
+            "image": "",
             "title": "Network Topology Archive",
             "bodyText": "- Original topology diagrams from IDC, CNLink, China Mobile Cloud, and Sky-Tech Cloud work periods.\n- Focus: real network architecture evidence and operational context.\n",
             "links": [
