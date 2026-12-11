@@ -64,6 +64,10 @@ h2 {
   gap: 18px;
 }
 
+.gallery.grid {
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 260px), 1fr));
+}
+
 .gallery img,
 .hero-img {
   width: 100%;

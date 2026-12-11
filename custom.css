@@ -128,67 +128,28 @@ body {
   display: none !important;
 }
 
-/* Experience reads left to right, then top to bottom on wide screens. */
+/* Preserve the Experience timeline and give each role more reading room. */
 @media (min-width: 1000px) {
-  #experience + .section-content-container .timeline--wrapper {
-    box-sizing: border-box;
-    max-width: 1280px;
-    padding: 0;
-    width: calc(100% - 80px);
-  }
-
   #experience + .section-content-container .timeline {
-    column-gap: clamp(40px, 5vw, 88px);
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    margin: 36px 0 64px;
-    max-width: none;
-    padding: 0;
-    row-gap: 32px;
+    --experience-date-width: clamp(190px, 23%, 240px);
+    max-width: 1160px;
+    width: calc(100% - 64px);
   }
 
-  #experience + .section-content-container .timeline::before,
-  #experience + .section-content-container .timeline::after,
-  #experience + .section-content-container .entry .title::before {
-    content: none;
+  #experience + .section-content-container .timeline::before {
+    left: calc(var(--experience-date-width) - 2px);
   }
 
-  #experience + .section-content-container .entry {
-    border-top: 1px solid currentColor;
-    padding-top: 20px;
+  #experience + .section-content-container .entry .title {
+    width: var(--experience-date-width);
   }
 
-  #experience + .section-content-container .entry .title,
   #experience + .section-content-container .entry .body {
-    float: none;
-    height: auto;
-    margin: 0;
-    width: 100%;
-  }
-
-  #experience + .section-content-container .timeline-item-date {
-    background: none;
-    clip-path: none;
-    display: inline-block;
-    height: auto;
-    margin-bottom: 8px;
-    padding: 0;
-    position: static;
-    width: auto;
-  }
-
-  #experience + .section-content-container .timeline-item-dateinner {
-    border-radius: 3px;
-    clip-path: none;
-    height: auto;
-    line-height: 1.4;
-    padding: 5px 10px;
-    text-indent: 0;
-    width: auto;
+    width: calc(100% - var(--experience-date-width));
   }
 
   #experience + .section-content-container .body-container {
-    margin-left: 0;
+    max-width: 86ch;
   }
 
   #experience + .section-content-container .body-container li + br {
@@ -196,7 +157,41 @@ body {
   }
 
   #experience + .section-content-container .body-container ul > div + div {
-    margin-top: 8px;
+    margin-top: 10px;
+  }
+}
+
+.home-gallery {
+  margin: 40px auto 64px;
+  max-width: 1160px;
+  scroll-margin-top: 90px;
+  text-align: center;
+  width: calc(100% - 40px);
+}
+
+.home-gallery__photos {
+  display: grid;
+  gap: 16px;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  margin: 20px 0;
+}
+
+.home-gallery__photos img {
+  aspect-ratio: 4 / 3;
+  display: block;
+  object-fit: cover;
+  width: 100%;
+}
+
+.home-gallery__link {
+  display: inline-block;
+  padding: 10px 0;
+  text-underline-offset: .2em;
+}
+
+@media (max-width: 600px) {
+  .home-gallery__photos {
+    grid-template-columns: 1fr;
   }
 }
 

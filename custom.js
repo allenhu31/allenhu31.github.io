@@ -96,8 +96,39 @@
     return true;
   };
 
+  const mountGalleryAndFooter = () => {
+    const footer = document.querySelector("#root footer");
+    if (!footer) return false;
+
+    const copyright = footer.querySelector("span.text-body-secondary");
+    if (copyright?.textContent.includes("Terence.Dev")) {
+      copyright.textContent = copyright.textContent.replace("Terence.Dev", "Dongxu.Dev");
+    }
+
+    if (window.location.pathname !== "/" || document.getElementById("gallery")) return true;
+
+    const gallery = document.createElement("section");
+    gallery.id = "gallery";
+    gallery.className = "home-gallery";
+    gallery.setAttribute("aria-labelledby", "gallery-title");
+    gallery.innerHTML = `
+      <h2 class="header" id="gallery-title">Gallery</h2>
+      <p>Landscape and drone photography</p>
+      <div class="home-gallery__photos">
+        <a href="/photography/"><img src="/images/photography/thumbs/photo-01-2018-07-01-11-57-img-1575.jpg" alt="Mountain landscape — open the photo gallery" loading="lazy"></a>
+        <a href="/photography/"><img src="/images/photography/thumbs/photo-16-2025-07-19-12-50-img-7961.jpg" alt="Lake landscape — open the photo gallery" loading="lazy"></a>
+        <a href="/photography/"><img src="/images/photography/thumbs/photo-24-dji-0339.jpg" alt="Aerial coastal landscape — open the photo gallery" loading="lazy"></a>
+      </div>
+      <a class="home-gallery__link" href="/photography/">View the full gallery</a>`;
+    footer.before(gallery);
+    if (window.location.hash === "#gallery") gallery.scrollIntoView();
+    return true;
+  };
+
   const timer = window.setInterval(() => {
-    if (mountCertifications()) window.clearInterval(timer);
+    const certificationsReady = mountCertifications();
+    const galleryAndFooterReady = mountGalleryAndFooter();
+    if (certificationsReady && galleryAndFooterReady) window.clearInterval(timer);
   }, 100);
 
   window.setTimeout(() => window.clearInterval(timer), 10000);
