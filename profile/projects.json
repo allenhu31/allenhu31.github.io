@@ -2,6 +2,23 @@
     "projects": [
         {
             "image": "",
+            "title": "From the Office Network to the Data Center and Public Cloud: Troubleshooting a Hybrid Network",
+            "bodyText": "A 2023 incident investigation across two MPLS carriers, a data center handoff, and a shared public-cloud ingress firewall.",
+            "links": [
+                {
+                    "text": "Read Case",
+                    "href": "https://allenhu31.github.io/writing/troubleshooting-mpls-cloud-application-stalls/"
+                }
+            ],
+            "tags": [
+                "MPLS",
+                "Packet Capture",
+                "Firewall HA",
+                "Incident Response"
+            ]
+        },
+        {
+            "image": "",
             "title": "MAC Flapping and HSRP Instability on Core Switches",
             "bodyText": "- Production incident case involving MAC address flapping, HSRP state transitions, high CPU, and Layer 2 loop isolation.\n- Focus: STP, HSRP, core switching, incident response, and post-incident optimization.\n",
             "links": [

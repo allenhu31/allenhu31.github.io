@@ -1,81 +1,114 @@
 {
-    "experiences": [
-        {
-            "title": "Core Network Engineer",
-            "subtitle": "China Resources Gas / Runzhi Technology",
-            "workType": "Full-time",
-            "workDescription": [
-                "Operated AWS and Huawei Cloud environments, including subnet and VPC planning, ECS resources, storage planning, capacity management, and cost management.",
-                "Built and maintained connectivity among Zhongshan office, Huawei Cloud, Shanwei data center, Zhengzhou data center, and multiple POP sites.",
-                "Standardized network architecture and security practices for 270 China Resources Gas member companies."
-            ],
-            "dateText": "Jan 2023 - Feb 2024"
-        },
-        {
-            "title": "Network Architect",
-            "subtitle": "Sangfor Technologies Inc.",
-            "workType": "Full-time",
-            "workDescription": [
-                "Owned national hosted-cloud network architecture across 45 self-built nodes and 20 partner-built nodes.",
-                "Designed, delivered, and operated hosted cloud and hyper-converged infrastructure.",
-                "Defined infrastructure operation processes with delivery, SRE, and hyper-converged R&D teams."
-            ],
-            "dateText": "Nov 2021 - Dec 2022"
-        },
-        {
-            "title": "Network Architecture & Operations Lead",
-            "subtitle": "Country Garden Group",
-            "workType": "Full-time",
-            "workDescription": [
-                "Led network optimization across three data centers and two large campus networks.",
-                "Converted 200+ regional site connections from BGP dual-line routing to SD-WAN path selection.",
-                "Led security audit, compliance, emergency drills, WAF, firewall, IDS/IPS, and access authentication work."
-            ],
-            "dateText": "Feb 2021 - Nov 2021"
-        },
-        {
-            "title": "Network Engineer",
-            "subtitle": "Kingsoft Seasun",
-            "workType": "Full-time",
-            "workDescription": [
-                "Owned network architecture, operations, expansion, and optimization for game IDC environments.",
-                "Built EVPN/VXLAN with H3C 6800 for cross-data-center same-subnet requirements.",
-                "Developed Python scripts for device configuration backup, traffic reports, and daily operations; participated in Golang-based CMDB reconstruction."
-            ],
-            "dateText": "Aug 2015 - Jan 2021"
-        },
-        {
-            "title": "Network Engineer",
-            "subtitle": "Sky-Tech Cloud - a Cisco-TCL joint venture",
-            "workType": "Full-time",
-            "workDescription": [
-                "Built network environments for Beijing media gateway, Guangzhou office, Suzhou office, APAC BSS, and Webex-related projects.",
-                "Handled data center site selection, network device selection, network planning, IDC uplink selection, and project delivery control.",
-                "Worked with Cisco Webex DC, media gateway, IDC, office network, Cisco 5500, IPsec VPN, SSL VPN, IDS, IPS, STP, VLAN, HSRP, and 802.1Q."
-            ],
-            "dateText": "May 2014 - Aug 2015"
-        },
-        {
-            "title": "Network Engineer",
-            "subtitle": "CNLink Networks",
-            "workType": "Full-time",
-            "workDescription": [
-                "Built and operated IDC networks and maintained a global BGP MPLS/VPN backbone across 24 POP sites.",
-                "Delivered China Mobile Southern Base cloud data center phase-two network optimization.",
-                "Operated Cisco Nexus 7018, Nexus 5545, Nexus 2048, vPC, FEX, VRF, ASA, IDS, traffic scrubbing, and VMware environments."
-            ],
-            "dateText": "Nov 2011 - May 2014"
-        },
-        {
-            "title": "Network Engineer",
-            "subtitle": "China Digital Group",
-            "workType": "Full-time",
-            "workDescription": [
-                "Operated Guangzhou Qixinggang South China IDC and Hong Kong PCCW IDC networks, maintaining 200+ IDC cabinets and around 500 Cisco switches and routers.",
-                "Designed, configured, and implemented new network requirements for production systems.",
-                "Optimized STP, HSRP, route policy, BGP, OSPF, and EIGRP filtering to reduce loop and routing instability risk."
-            ],
-            "dateText": "Mar 2009 - Nov 2011"
-        }
-    ]
+  "experiences": [
+    {
+      "title": "Senior Engineer",
+      "subtitle": "China Resources Gas Runzhi Technology",
+      "workType": "Full-time",
+      "workDescription": [
+        "Achieved a 100% acceptance pass rate across 270 China Resources Gas member companies by leading the rollout of group-wide office network standards for IP addressing, VLAN segmentation, firewall policies, and device configurations",
+        "Managed capacity and costs across AWS and Huawei Cloud by planning VPCs, subnets, ECS instances, and storage for day-to-day operations",
+        "Delivered the IT buildout for China Resources Gas's Zhongshan headquarters",
+        "Maintained secure connectivity between the Zhongshan office, Huawei Cloud, and the Shanwei and Zhengzhou data centre points of presence (PoPs)",
+        "Led network defence operations for China Resources Gas",
+        "Established a daily monitoring centre operating routine by defining shift coverage and procedures and assigning routine maintenance"
+      ],
+      "dateText": "Jan 2023 – Feb 2024"
+    },
+    {
+      "title": "Cloud Business Group Team Lead",
+      "subtitle": "Sangfor Technologies",
+      "workType": "Full-time",
+      "workDescription": [
+        "Expanded and operated hosted cloud infrastructure across 45 company-built and 20 jointly built nodes nationwide by coordinating delivery, site reliability engineering (SRE), and hyperconverged R&D teams through buildout, handover, and ongoing operations",
+        "Integrated the hyperconverged platform with the physical network by designing and optimizing the hosted cloud network architecture",
+        "Expanded VMware NSX-T private cloud capacity through node deployments and firewall allow rules while operating hybrid connectivity to public cloud and multiple data centre nodes",
+        "Established a consistent cutover and change process by defining classifications and procedures and writing Level 1 major change plans. Guided the operations development team on the DevOps framework for change requests, configuration management database (CMDB), and workflow management",
+        "Led site selection for hosted cloud data centres"
+      ],
+      "dateText": "Nov 2021 – Dec 2022"
+    },
+    {
+      "title": "Network Architect, Operations Services, Digital Management Centre",
+      "subtitle": "Country Garden Group",
+      "workType": "Full-time",
+      "workDescription": [
+        "Reduced Cisco TelePresence network costs by 50% while maintaining network quality across headquarters and 200+ regions worldwide by migrating from a dual leased-line design with BGP AS_PATH and local preference to SD-WAN path selection",
+        "Improved connectivity across 3 data centre and 2 large campus networks by remediating 21 headquarters internet links, connecting 3 major sites in a ring, and optimizing routing",
+        "Prepared the new private cloud for procurement by writing tender documents and selecting equipment while operating the existing private cloud network",
+        "Preserved application subnets during a remote cross-data-centre Cisco hyperconverged workload migration by extending Layer 2 with VXLAN",
+        "Delivered a corporate Wi-Fi 6 upgrade and launched campus network access authentication",
+        "Managed security audits, classified protection compliance, and emergency drills for network and security devices while maintaining IDS/IPS, WAF, and firewalls",
+        "Established consistent network operations by defining standards and procedures, driving the IT service management (ITSM) launch, and automating routine work with Python",
+        "Delivered a network architecture white paper supported by consolidated IP records and redrawn network diagrams",
+        "Trained the network team on existing and new private cloud designs and the Bozhilin subsidiary's policy-based campus SDN architecture"
+      ],
+      "dateText": "Jan 2021 – Nov 2021"
+    },
+    {
+      "title": "Network Architect",
+      "subtitle": "Kingsoft Seasun",
+      "workType": "Full-time",
+      "workDescription": [
+        "Expanded and optimized gaming data centre networks through design and operations work and reviewed site selection and build plans for new facilities",
+        "Launched JX3 cloud gaming by working with the Kingsoft Cloud team to connect cloud workloads to the company-operated network",
+        "Established internet uplink and leased-line cost sharing across gaming projects by planning rack, bandwidth, and hardware capacity and managing quarterly server and network equipment procurement",
+        "Supported classified protection compliance and audits for online gaming services and deployed and maintained the bastion host",
+        "Saved RMB 160,000 per month and freed 20 racks in 2017 by consolidating billing workloads from the Shanghai Yokohama Telecom facility into Shanghai Waigaoqiao after a facility policy change",
+        "Saved RMB 120,000 per month and freed 15 racks in 2018 by consolidating gaming workloads spanning 30+ racks at Beijing Lugu into Beijing Zhaowei and Guangzhou Qixinggang",
+        "Preserved the original subnets of selected gaming workloads across sites by interconnecting Beijing Lugu, Shanghai Sinnet, Shanghai Waigaoqiao, and Guangzhou Qixinggang and deploying EVPN on H3C 6800 switches",
+        "Saved RMB 70,000 per month by resizing the Shanghai Waigaoqiao–Guangzhou Qixinggang leased circuit from 100 Mbps to 30 Mbps",
+        "Completed internal and external network remediation for about 10 games and 200 racks at Guangzhou Qixinggang",
+        "Delivered network infrastructure at Beijing Daxing, Shanghai Sinnet, Taiwan Chunghwa, Hong Kong PCCW, and Hong Kong mage2, and enabled policy mobility in the Kingsoft Software Park campus SDN",
+        "Automated device configuration backups, weekly traffic reporting, and routine network operations with Python",
+        "Standardized daily network operations through documented procedures, maintained the CMDB and the v1 workflow platform (Tiyunzong), and contributed to a Go rebuild of the CMDB and ticketing system",
+        "Supported the move of corporate website workloads to containers by building Kubernetes on virtualized infrastructure at a colocated data centre"
+      ],
+      "dateText": "Aug 2015 – Jan 2021"
+    },
+    {
+      "title": "Network Manager",
+      "subtitle": "TCL Communication",
+      "workType": "Full-time",
+      "workDescription": [
+        "Delivered two application networks: Cisco Webex at the Beijing Zhaowei data centre and the business support system (BSS) at the Guangzhou Asia-Pacific data centre",
+        "Established secure intersite connectivity across 4 PoPs by linking the Beijing Cisco data centre, Zhaowei Webex site, Asia-Pacific data centre, and offices and deploying intersite security policies",
+        "Coordinated network delivery for Webex, BSS, the Beijing Media Gateway, and the Guangzhou and Suzhou offices by selecting the BSS facility, drafting network plans, selecting equipment and data centre uplinks, and managing the schedule",
+        "Managed connectivity and network security for 5 sites: Beijing M6 Cisco Webex, the Guangzhou office, Guangzhou Asia-Pacific BSS, Beijing 21Vianet M6 Media Gateway, and the Suzhou office",
+        "Delivered the Guangzhou Science City office network and recruited desktop, systems, and network support staff"
+      ],
+      "dateText": "May 2014 – Aug 2015"
+    },
+    {
+      "title": "Senior Network Engineer, Network Management Centre",
+      "subtitle": "CNlink",
+      "workType": "Full-time",
+      "workDescription": [
+        "Supported a 24-PoP BGP/MPLS VPN backbone by operating it under CNlink's data centre and VPN architecture and procedures",
+        "Brought new city PoPs online in a BGP confederation and controlled inbound and outbound traffic between new and existing sites using AS_PATH and MED",
+        "Created a more layered China Mobile cloud architecture by moving service gateways from Cisco ASA to Nexus 7018 as part of network work for the Southern Base projects, public cloud, and data centre optimization",
+        "Assessed public cloud connectivity options for China Mobile by evaluating AWS, Alibaba Cloud, and Tencent Cloud architectures and ISP network quality and researching China Telecom, China Unicom, China Mobile, and cloud and third-party provider networks",
+        "Delivered data centre network expansions, optimizations, and migrations and replaced production devices and line cards while studying how ISO/IEC 20000 applied to CNlink's daily operations",
+        "Prepared regional teams for maintenance and incidents by reviewing upcoming monthly plans for Beijing, Shanghai, South China, Hong Kong, and Taiwan and writing fault-response procedures and data centre emergency drill plans",
+        "Configured and maintained Huawei NE80, NE40, 93-series, and 85-series equipment and implemented Cisco Nexus virtual port channels (vPC)",
+        "Evaluated IBM cloud products and industry trends and studied and applied VMware technologies"
+      ],
+      "dateText": "Nov 2011 – May 2014"
+    },
+    {
+      "title": "Network Engineer, Network Department",
+      "subtitle": "China Digital",
+      "workType": "Full-time",
+      "workDescription": [
+        "Achieved 99.9% data centre network uptime by leading the standardization of facility management, network operations, and documentation and applying network monitoring",
+        "Improved Guangzhou data centre uplink availability by strengthening connectivity to China Telecom, China Unicom, and upstream ISPs over BGP",
+        "Removed load-balancer single points of failure by deploying active-standby F5 BIG-IP and NetScaler",
+        "Improved Layer 2 resilience by optimizing physical topology and STP and enabling Layer 2 protections",
+        "Reduced the risk of Layer 3 routing loops by refining OSPF and EIGRP route filters",
+        "Supported production connectivity across 3 data centres, including Guangzhou Qixinggang and Hong Kong PCCW, by operating equipment and multiple ISP leased lines, using monitoring to resolve faults, configuring equipment for application needs, and providing technical support to other departments",
+        "Delivered networks for new applications by defining topologies, selecting equipment, and completing configuration and commissioning",
+        "Remediated production network issues by proposing and implementing fixes"
+      ],
+      "dateText": "Mar 2009 – Nov 2011"
+    }
+  ]
 }

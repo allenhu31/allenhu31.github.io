@@ -1,0 +1,38 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>From the Office Network to the Data Center and Public Cloud: Troubleshooting a Hybrid Network - Dongxu.Dev</title>
+  <link rel="stylesheet" href="../../detail.css">
+</head>
+<body>
+  <main class="page">
+    <a class="back" href="../../#projects">Back to Case Studies</a>
+    <div class="eyebrow">Network Incident Case</div>
+    <h1>From the Office Network to the Data Center and Public Cloud: Troubleshooting a Hybrid Network</h1>
+    <p class="lead">A 2023 incident investigation across two MPLS carriers, a data center handoff, and a shared public-cloud ingress firewall.</p>
+    <article class="panel">
+      <p><strong>Incident window: February 25 to June 16, 2023.</strong> Initial diagnostic observations were recorded on February 23. The incident affected business operations for roughly one month before traffic was moved to an alternate circuit in March.</p>
+      <h2>Network topology</h2>
+      <p>The application path crossed three environments: the office network, a data center (DC), and the public cloud. Two carrier MPLS circuits carried traffic from the office to the DC, where both paths converged on the same cloud ingress firewall pair. The circuits could take different forwarding paths within the pair, and the return route mattered when switching carriers. This made it possible for one path to stall while the other worked, even with the same application and firewall pair.</p>
+      <p><img class="hero-img" width="800" height="780" alt="Simplified topology: office workstations and branch routing reach the data center over primary or alternate MPLS, then cross the shared cloud ingress firewall pair to the public-cloud load balancer and application." src="hybrid-mpls-cloud-request-path.png" /></p>
+      <h2>The symptom</h2>
+      <p>Staff at a branch office reported intermittent stalls when submitting forms and looking up records in a cloud-hosted business application. Some workstations completed the same operation normally. Reinstalling one affected workstation did not help. When the team swapped the IP addresses of a slow workstation and a healthy one, the symptom moved with the address. That result shifted the investigation toward how the traffic was handled along the path.</p>
+      <h2>Investigation timeline</h2>
+      <ul>
+      <li><strong>February 23:</strong> Browser developer tools recorded stalled requests while continuous TCP connection checks stayed healthy. These checks confirmed that the destination accepted connections. They did not measure whether an established session could move application data without delays.</li>
+      <li><strong>February 24 to 27:</strong> Two application pods showed recurring CPU spikes tied to scheduled jobs. The jobs were separated from the application pods, but stalls still occurred on February 27. This finding explained a separate performance issue and did not resolve the incident.</li>
+      <li><strong>March:</strong> The same application worked from a cloud-hosted workstation and through a separate remote-access path. Moving application traffic from the primary MPLS circuit to the alternate circuit restored normal operation. Policy-based routing selected the outbound path, while more-specific route advertisements directed return traffic. A laptop connected directly to the primary carrier's customer-edge router still reproduced the stall, narrowing the investigation beyond the branch LAN.</li>
+      <li><strong>April 4 and later:</strong> A carrier packet capture confirmed that client packets arrived at the cloud-side router. Subsequent tests reproduced the stall from the carrier-facing side and cleared it when the cloud ingress firewall was temporarily bypassed in a controlled test.</li>
+      </ul>
+      <h2>What the captures showed</h2>
+      <p>The vendor correlated the same packet at ingress and egress and measured a little over half a second between the two observations. The affected flow entered one member of the logical firewall pair and exited through the other. Both carriers passed through the same firewall pair, but their flows could take different forwarding paths inside it.</p>
+      <p>The capture implicated cross-member forwarding. The remediation also changed physical ports on the primary carrier-facing connections. Because the two changes were made together, the report could not isolate whether port instability also contributed.</p>
+      <h2>Remediation and validation</h2>
+      <p>The team changed the ingress firewalls from an IRF logical stack to active/standby redundancy and adjusted the primary carrier's uplink and downlink connections. Business workflow tests passed after the cutover, and traffic was gradually moved back to the primary circuit.</p>
+      <p>For intermittent stalls like this, reproduce the original transaction while changing one part of the path at a time. Use captures at multiple boundaries to correlate the affected packets, then validate recovery by repeating the same business workflows that originally stalled.</p>
+    </article>
+  </main>
+</body>
+</html>
