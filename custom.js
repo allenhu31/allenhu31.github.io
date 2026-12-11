@@ -134,9 +134,22 @@
       }
     }
   };
+  const reconcileCachedContent = () => {
+    hideCachedPhotographyCard();
+
+    for (const link of document.querySelectorAll('.navbar__link[href="/#projects"]')) {
+      if (link.textContent.trim() === "Case Studies") link.textContent = "Projects & Writing";
+    }
+
+    const heading = document.getElementById("projects");
+    if (heading?.textContent.trim() === "Case Studies") {
+      heading.textContent = "Projects, Case Studies & Technical Writing";
+    }
+  };
+
   const root = document.getElementById("root");
-  if (root) new MutationObserver(hideCachedPhotographyCard).observe(root, { childList: true, subtree: true });
-  hideCachedPhotographyCard();
+  if (root) new MutationObserver(reconcileCachedContent).observe(root, { childList: true, subtree: true });
+  reconcileCachedContent();
 
   const timer = window.setInterval(() => {
     const certificationsReady = mountCertifications();
