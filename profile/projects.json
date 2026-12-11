@@ -2,6 +2,7 @@
     "projects": [
         {
             "image": "",
+            "category": "case-studies",
             "title": "From the Office Network to the Data Center and Public Cloud: Troubleshooting a Hybrid Network",
             "bodyText": "A 2023 incident investigation across two MPLS carriers, a data center handoff, and a shared public-cloud ingress firewall.",
             "links": [
@@ -19,6 +20,7 @@
         },
         {
             "image": "",
+            "category": "case-studies",
             "title": "MAC Flapping and HSRP Instability on Core Switches",
             "bodyText": "- Production incident case involving MAC address flapping, HSRP state transitions, high CPU, and Layer 2 loop isolation.\n- Focus: STP, HSRP, core switching, incident response, and post-incident optimization.\n",
             "links": [
@@ -28,6 +30,7 @@
         },
         {
             "image": "",
+            "category": "case-studies",
             "title": "Cisco Nexus-Based Cloud Network Operations",
             "bodyText": "- Operating and troubleshooting a large-scale Cisco Nexus cloud network built with Nexus 7018, Nexus 5545, Nexus 2048, vPC, FEX, and VRF.\n- Focus: production change risk, software defects, and architecture stability.\n",
             "links": [
@@ -37,6 +40,7 @@
         },
         {
             "image": "",
+            "category": "projects",
             "title": "Country Garden SD-WAN Upgrade Across 200+ Regions",
             "bodyText": "- Project Lead · Mar–Jun 2021. Redesigned WAN connectivity for Cisco TelePresence and other office applications.\n- Migrated 142 carrier links to SD-WAN, reducing monthly bandwidth rental costs by RMB 235,000.\n",
             "links": [
@@ -46,6 +50,7 @@
         },
         {
             "image": "",
+            "category": "projects",
             "title": "Network Topology Archive",
             "bodyText": "- Original topology diagrams from IDC, CNLink, China Mobile Cloud, and Sky-Tech Cloud work periods.\n- Focus: real network architecture evidence and operational context.\n",
             "links": [
@@ -57,6 +62,7 @@
         },
         {
             "image": "",
+            "category": "technical-writing",
             "title": "Technical Articles",
             "bodyText": "- English technical writing on BGP route flapping, hybrid cloud networking, and the shift from traditional network engineering to cloud networking.\n",
             "links": [

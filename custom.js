@@ -151,10 +151,90 @@
   if (root) new MutationObserver(reconcileCachedContent).observe(root, { childList: true, subtree: true });
   reconcileCachedContent();
 
+  const portfolioGroups = [
+    ["projects", "Projects & Topologies"],
+    ["case-studies", "Case Studies"],
+    ["technical-writing", "Technical Writing"]
+  ];
+
+  const portfolioElement = (tag, className, content) => {
+    const node = document.createElement(tag);
+    if (className) node.className = className;
+    if (content) node.textContent = content;
+    return node;
+  };
+
+  const createPortfolioCard = (item) => {
+    const card = portfolioElement("article", "portfolio-card");
+    card.append(portfolioElement("h3", "portfolio-card__title", item.title));
+
+    const body = item.bodyText.trim();
+    if (body.startsWith("- ")) {
+      const list = portfolioElement("ul", "portfolio-card__description");
+      for (const entry of body.split(/\r?\n/)) {
+        if (entry.trim()) list.append(portfolioElement("li", "", entry.replace(/^- /, "")));
+      }
+      card.append(list);
+    } else {
+      card.append(portfolioElement("p", "portfolio-card__description", body));
+    }
+
+    const links = portfolioElement("div", "portfolio-card__links");
+    for (const { href, text } of item.links) {
+      const url = new URL(href, window.location.href);
+      if (!["https:", "http:"].includes(url.protocol)) continue;
+      const link = portfolioElement("a", "btn btn-outline-dark", text);
+      link.href = url.origin === "https://allenhu31.github.io" ? url.pathname + url.search + url.hash : url.href;
+      links.append(link);
+    }
+    card.append(links);
+
+    const tags = portfolioElement("ul", "portfolio-card__tags");
+    for (const tag of item.tags) tags.append(portfolioElement("li", "", tag));
+    card.append(tags);
+    return card;
+  };
+
+  let portfolioRequested = false;
+  const mountPortfolio = () => {
+    const legacy = document.getElementById("projects")?.nextElementSibling;
+    if (!legacy?.matches(".section-content-container")) return false;
+    if (portfolioRequested) return true;
+    portfolioRequested = true;
+
+    fetch("/profile/projects.json?v=grouped-1")
+      .then((response) => {
+        if (!response.ok) throw new Error("Portfolio data unavailable");
+        return response.json();
+      })
+      .then(({ projects }) => {
+        const collection = portfolioElement("div", "portfolio-groups");
+        for (const [key, label] of portfolioGroups) {
+          const items = projects.filter(({ category }) => category === key);
+          if (!items.length) continue;
+          const section = portfolioElement("section", "portfolio-group");
+          const heading = portfolioElement("h2", "portfolio-group__heading", label);
+          heading.id = "portfolio-" + key;
+          section.setAttribute("aria-labelledby", heading.id);
+          const grid = portfolioElement("div", "portfolio-group__grid");
+          for (const item of items) grid.append(createPortfolioCard(item));
+          section.append(heading, grid);
+          collection.append(section);
+        }
+        if (!collection.children.length) return;
+        legacy.after(collection);
+        legacy.classList.add("portfolio-legacy");
+      })
+      .catch(() => { /* Leave the original list available if the grouped data fails. */ });
+
+    return true;
+  };
+
   const timer = window.setInterval(() => {
     const certificationsReady = mountCertifications();
     const galleryAndFooterReady = mountGalleryAndFooter();
-    if (certificationsReady && galleryAndFooterReady) window.clearInterval(timer);
+    const portfolioReady = mountPortfolio();
+    if (certificationsReady && galleryAndFooterReady && portfolioReady) window.clearInterval(timer);
   }, 100);
 
   window.setTimeout(() => window.clearInterval(timer), 10000);
