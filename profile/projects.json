@@ -55,15 +55,6 @@
                 { "text": "Hybrid Cloud AWS", "href": "https://allenhu31.github.io/writing/hybrid-cloud-networking-aws/" }
             ],
             "tags": ["Writing", "BGP", "Hybrid Cloud"]
-        },
-        {
-            "image": "",
-            "title": "Photography",
-            "bodyText": "- Personal photography and aerial landscape shooting outside of work.\n",
-            "links": [
-                { "text": "View Gallery", "href": "https://allenhu31.github.io/photography/" }
-            ],
-            "tags": ["Photography", "Drone", "Landscape"]
         }
     ]
 }
