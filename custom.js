@@ -205,6 +205,15 @@
   let portfolioRequested = false;
   let experienceCases = [];
 
+  const goToCase = (hash, focus = false) => {
+    if (!hash.startsWith("#case-")) return false;
+    const card = document.getElementById(hash.slice(1));
+    if (!card) return false;
+    if (focus) card.focus({ preventScroll: true });
+    card.scrollIntoView({ block: "start", behavior: "instant" });
+    return true;
+  };
+
   const mountExperienceCaseLinks = () => {
     for (const body of document.querySelectorAll("#experience + .section-content-container .body-container")) {
       if (body.querySelector(".experience-case-links")) continue;
@@ -216,6 +225,14 @@
         if (index) links.append(" · ");
         const link = portfolioElement("a", "", item.title);
         link.href = "#case-" + item.id;
+        link.addEventListener("click", (event) => {
+          if (event.button !== 0 || event.metaKey || event.ctrlKey || event.shiftKey || event.altKey) return;
+          const hash = link.hash;
+          if (!document.getElementById(hash.slice(1))) return;
+          event.preventDefault();
+          if (window.location.hash !== hash) window.history.pushState(null, "", hash);
+          goToCase(hash, true);
+        });
         links.append(link);
       });
       body.append(links);
@@ -264,9 +281,7 @@
         mountExperienceCaseLinks();
         const experience = document.getElementById("experience")?.parentElement;
         if (experience) new MutationObserver(mountExperienceCaseLinks).observe(experience, { childList: true, subtree: true });
-        if (window.location.hash.startsWith("#case-")) {
-          document.getElementById(window.location.hash.slice(1))?.scrollIntoView();
-        }
+        goToCase(window.location.hash);
       })
       .catch(() => { /* Leave the original list available if the grouped data fails. */ });
 

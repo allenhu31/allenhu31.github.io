@@ -340,9 +340,18 @@ ul.portfolio-card__description {
   scroll-margin-top: 88px;
 }
 
-.case-timeline .portfolio-card:target {
+.case-timeline .portfolio-card:target,
+.case-timeline .portfolio-card:focus {
   outline: 2px solid #3675ae;
   outline-offset: 3px;
+}
+
+#experience + .section-content-container .entry {
+  display: flow-root;
+}
+
+.experience-case-links {
+  scroll-margin-top: 88px;
 }
 
 .experience-case-links a {
