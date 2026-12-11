@@ -128,6 +128,20 @@ body {
   display: none !important;
 }
 
+@media (min-width: 769px) {
+  #education + .section-content-container .timeline::before {
+    left: calc(18% - 2px);
+  }
+
+  #education + .section-content-container .entry .title {
+    width: 18%;
+  }
+
+  #education + .section-content-container .entry .body {
+    width: 82%;
+  }
+}
+
 /* Preserve the Experience timeline and give each role more reading room. */
 @media (min-width: 1000px) {
   #experience + .section-content-container .timeline {

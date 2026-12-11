@@ -125,6 +125,19 @@
     return true;
   };
 
+  // An older cached projects.json may still contain the relocated gallery.
+  const hideCachedPhotographyCard = () => {
+    for (const title of document.querySelectorAll("#projects + .section-content-container .card-title")) {
+      if (title.textContent.trim() === "Photography") {
+        const column = title.closest(".col");
+        if (column) column.hidden = true;
+      }
+    }
+  };
+  const root = document.getElementById("root");
+  if (root) new MutationObserver(hideCachedPhotographyCard).observe(root, { childList: true, subtree: true });
+  hideCachedPhotographyCard();
+
   const timer = window.setInterval(() => {
     const certificationsReady = mountCertifications();
     const galleryAndFooterReady = mountGalleryAndFooter();
