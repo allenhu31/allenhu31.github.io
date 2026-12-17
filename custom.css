@@ -1,23 +1,27 @@
 :root {
-  --site-max-width: 1520px;
+  --site-max-width: 1140px;
   --site-gutter: 92vw;
   --site-container: min(var(--site-max-width), var(--site-gutter));
-  --body-size: clamp(19px, 1.05vw, 22px);
-  --body-line: 1.68;
+  --body-size: 16px;
+  --body-sm: 14.8px;
+  --body-line: 1.65;
   --surface-card: #ffffff;
-  --surface-subtle: #f8f7f3;
-  --border-card: rgba(15, 23, 42, 0.12);
-  --shadow-card: 0 8px 26px rgba(15, 23, 42, 0.06);
+  --surface-subtle: #f7f6f2;
+  --border-card: rgba(15, 23, 42, 0.11);
+  --shadow-card: 0 4px 16px rgba(15, 23, 42, 0.05);
   --accent-teal: #0b7a75;
+  --font-sans: "Inter", -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, "PingFang SC", "Microsoft YaHei", sans-serif;
 }
 
 html,
 body {
   font-size: 16px !important;
+  font-family: var(--font-sans) !important;
+  line-height: 1.65;
   -webkit-font-smoothing: antialiased;
 }
 
-/* Unified wide container across navbar and all sections */
+/* Unified 1140px container matching dongxu.is-a.dev */
 .navbar .container,
 .section-content-container > .container {
   max-width: var(--site-max-width) !important;
@@ -27,58 +31,60 @@ body {
 }
 
 .navbar-brand {
-  font-size: clamp(21px, 1.25vw, 25px) !important;
-  font-weight: 700 !important;
-  line-height: 32px !important;
+  font-size: 17px !important;
+  font-weight: 800 !important;
+  letter-spacing: 0.02em;
+  line-height: 28px !important;
 }
 
 .navbar__link {
-  font-size: clamp(18px, 1.05vw, 21px) !important;
-  letter-spacing: 0.04em !important;
-  line-height: 28px !important;
-  margin-left: 0.85em !important;
-  margin-right: 0.85em !important;
+  font-size: 14.5px !important;
+  font-weight: 500 !important;
+  letter-spacing: 0.02em !important;
+  line-height: 24px !important;
+  margin-left: 0.65em !important;
+  margin-right: 0.65em !important;
 }
 
-/* Hero */
+/* Hero — matched to dongxu.is-a.dev scale */
 #home h1 {
-  font-size: clamp(56px, 5.2vw, 96px) !important;
-  font-weight: 600 !important;
-  line-height: 1.12 !important;
+  font-size: clamp(2.2rem, 4.5vw, 3.35rem) !important;
+  font-weight: 700 !important;
+  line-height: 1.15 !important;
   letter-spacing: -0.02em;
 }
 
 #home h2,
 #home .Typewriter__wrapper,
 #home .Typewriter__cursor {
-  font-size: clamp(28px, 2.2vw, 42px) !important;
-  line-height: 1.4 !important;
+  font-size: clamp(1.15rem, 2.2vw, 1.5rem) !important;
+  line-height: 1.45 !important;
 }
 
 #home .social-icon {
-  height: 54px !important;
-  width: 54px !important;
+  height: 44px !important;
+  width: 44px !important;
 }
 
-/* Section Headers — aligned cleanly to the wide site container like dongxu.is-a.dev */
+/* Section Headers — matched to dongxu.is-a.dev (32px, left-aligned) */
 .header {
   width: var(--site-container);
   max-width: var(--site-max-width);
-  margin: 72px auto 28px !important;
-  padding-top: 28px;
-  border-top: 1px solid rgba(15, 23, 42, 0.14);
-  font-size: clamp(36px, 2.8vw, 52px) !important;
+  margin: 56px auto 24px !important;
+  padding-top: 24px;
+  border-top: 1px solid rgba(15, 23, 42, 0.12);
+  font-size: clamp(1.5rem, 2.5vw, 2rem) !important;
   font-weight: 700 !important;
-  line-height: 1.2 !important;
+  line-height: 1.25 !important;
   text-align: left !important;
   letter-spacing: -0.015em;
 }
 
 #about.header {
-  margin-top: 40px !important;
+  margin-top: 32px !important;
 }
 
-/* Base readable typography inside all sections */
+/* Base section typography */
 .section-content-container {
   font-size: var(--body-size) !important;
   width: 100%;
@@ -91,20 +97,20 @@ body {
 }
 
 .section-content-container h2 {
-  font-size: clamp(28px, 1.8vw, 36px) !important;
-  line-height: 1.3 !important;
+  font-size: 1.25rem !important;
+  line-height: 1.35 !important;
 }
 
 .section-content-container h3 {
-  font-size: clamp(23px, 1.45vw, 30px) !important;
-  line-height: 1.32 !important;
+  font-size: 1.1rem !important;
+  line-height: 1.35 !important;
 }
 
 .section-content-container img {
   transform: none;
 }
 
-/* About Section — full-width left-aligned card matching dongxu.is-a.dev */
+/* About Section — full 1140px left-aligned card matching dongxu.is-a.dev */
 #about + .section-content-container .row {
   margin: 0 !important;
   justify-content: flex-start !important;
@@ -118,45 +124,52 @@ body {
   text-align: left !important;
   background: var(--surface-card);
   border: 1px solid var(--border-card);
-  border-radius: 16px;
-  padding: clamp(28px, 2.8vw, 44px) clamp(28px, 3.2vw, 52px) !important;
+  border-radius: 14px;
+  padding: 26px 30px !important;
   box-shadow: var(--shadow-card);
 }
 
 #about + .section-content-container .col p {
-  margin-bottom: 16px;
-  color: #24303c;
+  margin-bottom: 14px;
+  color: #334155;
+  font-size: 15.5px !important;
 }
 
 #about + .section-content-container .col ul {
-  margin: 18px 0 24px !important;
-  padding-left: 24px !important;
+  margin: 14px 0 20px !important;
+  padding-left: 20px !important;
   text-align: left !important;
 }
 
 #about + .section-content-container .col li {
-  margin-bottom: 10px;
-  color: #24303c;
+  margin-bottom: 7px;
+  color: #334155;
+  font-size: 15.5px !important;
+}
+
+#about + .section-content-container .col strong {
+  color: #0f172a;
 }
 
 #about + .section-content-container .col h2 {
-  margin-top: 28px !important;
-  margin-bottom: 12px !important;
+  margin-top: 22px !important;
+  margin-bottom: 10px !important;
+  font-size: 1.2rem !important;
   font-weight: 700;
   color: #0f172a;
 }
 
-/* Certifications — responsive multi-column card grid like dongxu.is-a.dev */
+/* Certifications — 3-column card grid matching dongxu.is-a.dev (.cert-grid) */
 .certifications-header {
-  margin-top: 72px !important;
+  margin-top: 56px !important;
 }
 
 .certifications-section {
   display: grid !important;
-  grid-template-columns: repeat(auto-fill, minmax(min(100%, 430px), 1fr));
-  gap: 20px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 310px), 1fr));
+  gap: 16px;
   align-items: stretch !important;
-  margin: 0 auto 24px;
+  margin: 0 auto 20px;
   max-width: var(--site-max-width);
   text-align: left;
   width: var(--site-container);
@@ -168,10 +181,10 @@ body {
   border-radius: 14px;
   box-shadow: var(--shadow-card);
   display: grid;
-  gap: 18px;
-  grid-template-columns: 60px 1fr;
+  gap: 14px;
+  grid-template-columns: 46px 1fr;
   align-items: start;
-  padding: 24px;
+  padding: 18px;
   transition: border-color 0.2s ease, transform 0.2s ease;
 }
 
@@ -181,9 +194,9 @@ body {
 }
 
 .cert-icon {
-  height: 54px !important;
+  height: 46px !important;
   object-fit: contain;
-  width: 54px !important;
+  width: 46px !important;
   border-radius: 10px;
   background: #f8fafc;
   padding: 6px;
@@ -191,68 +204,69 @@ body {
 }
 
 .cert-title {
-  font-size: clamp(20px, 1.25vw, 23px) !important;
+  font-size: 15.8px !important;
   font-weight: 700;
-  line-height: 1.3 !important;
-  margin: 0 0 6px;
+  line-height: 1.35 !important;
+  margin: 0 0 4px;
   color: #0f172a;
 }
 
 .cert-issuer {
   color: var(--accent-teal);
   font-weight: 600;
-  font-size: clamp(17px, 1vw, 19px) !important;
+  font-size: 13.8px !important;
   line-height: 1.4 !important;
 }
 
 .cert-date,
 .cert-meta,
 .cert-skills {
-  color: #475569;
-  font-size: clamp(16px, 0.95vw, 18px) !important;
+  color: #64748b;
+  font-size: 13px !important;
   line-height: 1.45 !important;
-  margin-top: 4px;
+  margin-top: 2px;
 }
 
 .cert-skills {
-  margin-top: 10px;
+  margin-top: 8px;
 }
 
 .cert-skills strong {
-  color: #0f172a;
+  color: #1e293b;
 }
 
-/* Skills — 3-column category card grid matching dongxu.is-a.dev */
+/* Skills — 3-column category grid matching dongxu.is-a.dev (.skills-grid) */
 #skills + .section-content-container .container {
   display: grid !important;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  gap: 22px;
+  gap: 18px;
   text-align: left !important;
 }
 
 #skills + .section-content-container .container > h4 {
   grid-column: 1 / -1;
   text-align: left !important;
-  margin: 0 0 8px !important;
+  margin: 0 0 6px !important;
   font-weight: 400;
   color: #475569;
 }
 
 #skills + .section-content-container .container > h4 p {
   margin: 0 !important;
+  font-size: 15.5px !important;
 }
 
 #skills + .section-content-container .container > div {
   background: var(--surface-card);
   border: 1px solid var(--border-card);
   border-radius: 14px;
-  padding: 26px 26px 22px;
+  padding: 22px;
   box-shadow: var(--shadow-card);
   text-align: left !important;
   display: flex;
   flex-wrap: wrap;
   align-content: flex-start;
-  gap: 12px;
+  gap: 10px;
 }
 
 #skills + .section-content-container .container > div > br {
@@ -261,8 +275,8 @@ body {
 
 #skills + .section-content-container .container > div > h3 {
   width: 100%;
-  margin: 0 0 10px !important;
-  font-size: clamp(21px, 1.3vw, 25px) !important;
+  margin: 0 0 8px !important;
+  font-size: 16.5px !important;
   font-weight: 700 !important;
   color: #0f172a;
 }
@@ -270,30 +284,30 @@ body {
 #skills + .section-content-container .container > div > div {
   display: inline-flex !important;
   align-items: center;
-  gap: 10px;
+  gap: 8px;
   margin: 0 !important;
-  padding: 10px 14px !important;
+  padding: 7px 12px !important;
   background: var(--surface-subtle);
   border: 1px solid rgba(15, 23, 42, 0.1);
   border-radius: 10px;
 }
 
 #skills + .section-content-container .container > div > div img {
-  width: 26px !important;
-  height: 26px !important;
+  width: 18px !important;
+  height: 18px !important;
   margin: 0 !important;
   object-fit: contain;
 }
 
 #skills + .section-content-container .container > div > div p {
   margin: 0 !important;
-  font-size: clamp(16px, 0.98vw, 19px) !important;
-  font-weight: 600;
+  font-size: 13.8px !important;
+  font-weight: 500;
   line-height: 1.2 !important;
   color: #1e293b;
 }
 
-/* Education & Experience Timelines — full container width + spacious cards */
+/* Education & Experience Timelines — matched to dongxu.is-a.dev */
 #education .education__item-date,
 #education .timeline-date,
 #education .date,
@@ -320,7 +334,7 @@ body {
 #experience + .section-content-container .entry,
 #education + .section-content-container .entry {
   display: flow-root;
-  margin-bottom: 24px;
+  margin-bottom: 18px;
 }
 
 #experience + .section-content-container .body-container,
@@ -328,16 +342,16 @@ body {
   max-width: 100% !important;
   background: var(--surface-card);
   border: 1px solid var(--border-card);
-  border-left: 4px solid var(--accent-teal);
+  border-left: 3px solid var(--accent-teal);
   border-radius: 14px;
-  padding: 26px 32px !important;
+  padding: 22px 26px !important;
   box-shadow: var(--shadow-card);
   text-align: left;
 }
 
 #experience + .section-content-container .body-container h3,
 #education + .section-content-container .body-container h3 {
-  font-size: clamp(23px, 1.45vw, 28px) !important;
+  font-size: 18px !important;
   font-weight: 700 !important;
   margin-bottom: 4px !important;
   color: #0f172a;
@@ -345,15 +359,24 @@ body {
 
 #experience + .section-content-container .body-container h4,
 #education + .section-content-container .body-container h4 {
-  font-size: clamp(18px, 1.15vw, 22px) !important;
+  font-size: 14.8px !important;
   font-weight: 600 !important;
   color: var(--accent-teal) !important;
-  margin-bottom: 14px !important;
+  margin-bottom: 12px !important;
+}
+
+#experience + .section-content-container .body-container li,
+#education + .section-content-container .body-container li,
+#experience + .section-content-container .body-container p,
+#education + .section-content-container .body-container p {
+  font-size: var(--body-sm) !important;
+  line-height: 1.62 !important;
+  color: #334155;
 }
 
 #experience + .section-content-container .body-container ul {
-  padding-left: 22px;
-  margin-bottom: 10px;
+  padding-left: 18px;
+  margin-bottom: 6px;
 }
 
 #experience + .section-content-container .body-container li + br {
@@ -361,24 +384,24 @@ body {
 }
 
 #experience + .section-content-container .body-container ul > div + div {
-  margin-top: 10px;
+  margin-top: 6px;
 }
 
 @media (min-width: 900px) {
   #education + .section-content-container .timeline::before {
-    left: calc(16% - 2px);
+    left: calc(17% - 2px);
   }
 
   #education + .section-content-container .entry .title {
-    width: 16%;
+    width: 17%;
   }
 
   #education + .section-content-container .entry .body {
-    width: 84%;
+    width: 83%;
   }
 
   #experience + .section-content-container .timeline {
-    --experience-date-width: clamp(200px, 17%, 250px);
+    --experience-date-width: clamp(175px, 18%, 215px);
   }
 
   #experience + .section-content-container .timeline::before {
@@ -395,11 +418,12 @@ body {
 }
 
 .experience-case-links {
-  margin-top: 16px !important;
-  padding-top: 14px;
-  border-top: 1px dashed rgba(15, 23, 42, 0.16);
+  margin-top: 12px !important;
+  padding-top: 10px;
+  border-top: 1px dashed rgba(15, 23, 42, 0.14);
   scroll-margin-top: 88px;
   font-weight: 600;
+  font-size: 14.2px !important;
 }
 
 .experience-case-links a {
@@ -407,7 +431,7 @@ body {
   text-underline-offset: 0.2em;
 }
 
-/* Projects, Case Studies & Technical Writing — full container width */
+/* Projects, Case Studies & Technical Writing — matched to dongxu.is-a.dev (.posts-grid) */
 .section-content-container.portfolio-legacy {
   display: none;
 }
@@ -415,41 +439,41 @@ body {
 .portfolio-groups {
   width: var(--site-container);
   max-width: var(--site-max-width);
-  margin: 12px auto 56px;
+  margin: 12px auto 48px;
   text-align: left;
 }
 
 .portfolio-group {
-  padding-top: 24px;
-  border-top: 1px solid rgba(15, 23, 42, 0.16);
+  padding-top: 20px;
+  border-top: 1px solid rgba(15, 23, 42, 0.12);
 }
 
 .portfolio-group + .portfolio-group {
-  margin-top: 44px;
+  margin-top: 36px;
 }
 
 .portfolio-group__heading {
-  margin: 0 0 20px;
-  font-size: clamp(26px, 1.8vw, 34px);
+  margin: 0 0 16px;
+  font-size: 21px;
   font-weight: 700;
   color: #0f172a;
 }
 
 .portfolio-group__grid {
   display: grid;
-  gap: 22px;
-  grid-template-columns: repeat(auto-fit, minmax(min(100%, 400px), 1fr));
+  gap: 18px;
+  grid-template-columns: repeat(auto-fill, minmax(min(100%, 320px), 1fr));
 }
 
 .portfolio-group__grid:has(> :only-child) {
-  grid-template-columns: minmax(0, 100%);
+  grid-template-columns: minmax(0, 760px);
 }
 
 .portfolio-card {
   display: flex;
   flex-direction: column;
   min-width: 0;
-  padding: 28px 30px;
+  padding: 22px 24px;
   border: 1px solid var(--border-card);
   border-radius: 14px;
   background: var(--surface-card);
@@ -464,33 +488,33 @@ body {
 }
 
 .portfolio-card__title {
-  margin: 0 0 12px;
-  font-size: clamp(22px, 1.4vw, 26px);
+  margin: 0 0 10px;
+  font-size: 17.6px;
   font-weight: 700;
-  line-height: 1.28;
+  line-height: 1.32;
   color: #0f172a;
 }
 
 .portfolio-card__description {
-  margin: 0 0 20px;
-  font-size: var(--body-size);
-  line-height: 1.62;
-  color: #334155;
+  margin: 0 0 16px;
+  font-size: 14.5px;
+  line-height: 1.6;
+  color: #475569;
 }
 
 ul.portfolio-card__description {
-  padding-left: 22px;
+  padding-left: 18px;
 }
 
 ul.portfolio-card__description li {
-  margin-bottom: 8px;
+  margin-bottom: 6px;
 }
 
 .portfolio-card__links,
 .portfolio-card__tags {
   display: flex;
   flex-wrap: wrap;
-  gap: 10px;
+  gap: 8px;
 }
 
 .portfolio-card__links {
@@ -498,34 +522,34 @@ ul.portfolio-card__description li {
 }
 
 .portfolio-card__links .btn {
-  font-size: clamp(16px, 0.98vw, 18px);
+  font-size: 13.8px;
   font-weight: 600;
-  padding: 9px 18px;
+  padding: 7px 14px;
   border-radius: 10px;
 }
 
 .portfolio-card__tags {
-  margin: 16px 0 0;
+  margin: 14px 0 0;
   padding: 0;
   list-style: none;
 }
 
 .portfolio-card__tags li {
-  padding: 4px 12px;
-  border-radius: 999px;
+  padding: 3px 9px;
+  border-radius: 6px;
   background: #1e293b;
   color: #fff;
-  font-size: 14px;
+  font-size: 12px;
   font-weight: 600;
 }
 
-/* Case Studies Chronological Timeline — full width */
+/* Case Studies Chronological Timeline */
 .case-timeline {
-  --case-date-width: 180px;
-  --case-rail: rgba(15, 23, 42, 0.22);
+  --case-date-width: 152px;
+  --case-rail: rgba(15, 23, 42, 0.2);
   position: relative;
   display: grid;
-  gap: 20px;
+  gap: 16px;
   max-width: 100%;
   margin: 0;
   padding: 0;
@@ -535,7 +559,7 @@ ul.portfolio-card__description li {
 .case-timeline::before {
   position: absolute;
   inset: 22px auto 0 var(--case-date-width);
-  width: 2px;
+  width: 1px;
   background: var(--case-rail);
   content: "";
 }
@@ -544,16 +568,16 @@ ul.portfolio-card__description li {
   position: relative;
   display: grid;
   grid-template-columns: var(--case-date-width) minmax(0, 1fr);
-  gap: 28px;
+  gap: 24px;
   align-items: start;
 }
 
 .case-timeline__item::before {
   position: absolute;
-  top: 22px;
-  left: calc(var(--case-date-width) - 5px);
-  width: 12px;
-  height: 12px;
+  top: 20px;
+  left: calc(var(--case-date-width) - 4px);
+  width: 9px;
+  height: 9px;
   border: 2px solid var(--accent-teal);
   border-radius: 50%;
   background: #fff;
@@ -561,10 +585,10 @@ ul.portfolio-card__description li {
 }
 
 .case-timeline__date {
-  padding: 16px 16px 0 0;
-  font-size: clamp(17px, 1vw, 20px);
+  padding: 15px 14px 0 0;
+  font-size: 14.5px;
   font-weight: 700;
-  color: #334155;
+  color: #475569;
   font-variant-numeric: tabular-nums;
 }
 
@@ -578,9 +602,9 @@ ul.portfolio-card__description li {
   outline-offset: 3px;
 }
 
-/* Gallery — full container width */
+/* Gallery */
 .home-gallery {
-  margin: 48px auto 72px;
+  margin: 40px auto 64px;
   max-width: var(--site-max-width);
   scroll-margin-top: 90px;
   text-align: left;
@@ -589,26 +613,26 @@ ul.portfolio-card__description li {
 
 .home-gallery > .header {
   width: 100%;
-  margin: 0 0 10px !important;
+  margin: 0 0 8px !important;
 }
 
 .home-gallery > p {
-  font-size: var(--body-size);
+  font-size: 15.5px;
   color: #475569;
-  margin-bottom: 22px;
+  margin-bottom: 18px;
 }
 
 .home-gallery__photos {
   display: grid;
-  gap: 20px;
+  gap: 16px;
   grid-template-columns: repeat(3, minmax(0, 1fr));
-  margin: 22px 0;
+  margin: 18px 0;
 }
 
 .home-gallery__photos a {
   display: block;
   overflow: hidden;
-  border-radius: 14px;
+  border-radius: 12px;
   border: 1px solid var(--border-card);
   box-shadow: var(--shadow-card);
 }
@@ -627,62 +651,30 @@ ul.portfolio-card__description li {
 
 .home-gallery__link {
   display: inline-block;
-  padding: 10px 0;
-  font-size: var(--body-size);
+  padding: 8px 0;
+  font-size: 15px;
   font-weight: 600;
   color: var(--accent-teal);
   text-underline-offset: 0.2em;
 }
 
 /* Responsive adjustments */
-@media (max-width: 1024px) {
+@media (max-width: 900px) {
   #skills + .section-content-container .container {
     grid-template-columns: 1fr;
   }
 }
 
 @media (max-width: 768px) {
-  :root {
-    --site-gutter: 94vw;
-    --body-size: 17px;
-  }
-
   .navbar__link {
-    font-size: 16px !important;
-  }
-
-  #home h1 {
-    font-size: 46px !important;
-    line-height: 1.15 !important;
-  }
-
-  #home h2,
-  #home .Typewriter__wrapper,
-  #home .Typewriter__cursor {
-    font-size: 23px !important;
-    line-height: 1.38 !important;
-  }
-
-  .header {
-    font-size: 34px !important;
-    margin-top: 48px !important;
+    font-size: 14.5px !important;
   }
 
   #about + .section-content-container .col,
   #experience + .section-content-container .body-container,
   #education + .section-content-container .body-container,
   .portfolio-card {
-    padding: 20px !important;
-  }
-
-  .cert-card {
-    grid-template-columns: 48px 1fr;
-    padding: 18px;
-  }
-
-  .cert-icon {
-    height: 44px !important;
-    width: 44px !important;
+    padding: 18px 20px !important;
   }
 }
 
@@ -693,13 +685,13 @@ ul.portfolio-card__description li {
 
   .case-timeline {
     --case-date-width: 4px;
-    gap: 24px;
+    gap: 20px;
   }
 
   .case-timeline__item {
     grid-template-columns: minmax(0, 1fr);
     gap: 8px;
-    padding-left: 20px;
+    padding-left: 18px;
   }
 
   .case-timeline__item::before {
