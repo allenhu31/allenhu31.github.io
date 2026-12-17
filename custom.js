@@ -220,7 +220,14 @@
       const company = body.querySelector("h4")?.textContent.trim();
       const cases = experienceCases.filter((item) => item.experienceCompany === company);
       if (!cases.length) continue;
-      const links = portfolioElement("p", "experience-case-links", "Related case: ");
+      const allProjects = cases.every((item) => item.category === "projects");
+      const allCases = cases.every((item) => item.category === "case-studies");
+      const prefix = allProjects
+        ? (cases.length > 1 ? "Related projects: " : "Related project: ")
+        : allCases
+          ? (cases.length > 1 ? "Related cases: " : "Related case: ")
+          : "Related work: ";
+      const links = portfolioElement("p", "experience-case-links", prefix);
       cases.forEach((item, index) => {
         if (index) links.append(" · ");
         const link = portfolioElement("a", "", item.title);
@@ -245,7 +252,7 @@
     if (portfolioRequested) return true;
     portfolioRequested = true;
 
-    fetch("/profile/projects.json?v=timeline-1")
+    fetch("/profile/projects.json?v=timeline-2")
       .then((response) => {
         if (!response.ok) throw new Error("Portfolio data unavailable");
         return response.json();
@@ -267,7 +274,6 @@
               timeline.append(row);
             }
             section.append(heading, timeline);
-            experienceCases = items.filter((item) => item.id && item.experienceCompany);
           } else {
             const grid = portfolioElement("div", "portfolio-group__grid");
             for (const item of items) grid.append(createPortfolioCard(item));
@@ -275,6 +281,7 @@
           }
           collection.append(section);
         }
+        experienceCases = projects.filter((item) => item.id && item.experienceCompany);
         if (!collection.children.length) return;
         legacy.after(collection);
         legacy.classList.add("portfolio-legacy");

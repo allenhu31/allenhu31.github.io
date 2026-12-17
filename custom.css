@@ -336,12 +336,12 @@ ul.portfolio-card__description {
   font-variant-numeric: tabular-nums;
 }
 
-.case-timeline .portfolio-card {
+.portfolio-card[id^="case-"] {
   scroll-margin-top: 88px;
 }
 
-.case-timeline .portfolio-card:target,
-.case-timeline .portfolio-card:focus {
+.portfolio-card[id^="case-"]:target,
+.portfolio-card[id^="case-"]:focus {
   outline: 2px solid #3675ae;
   outline-offset: 3px;
 }

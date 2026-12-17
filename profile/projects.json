@@ -63,6 +63,20 @@
         {
             "image": "",
             "category": "projects",
+            "id": "kingsoft-core-network-modernization",
+            "date": "2020",
+            "dateLabel": "2020",
+            "experienceCompany": "Kingsoft Seasun",
+            "title": "Data Center Core Network Modernization",
+            "bodyText": "- Kingsoft Seasun Games · Project initiator and network technical co-lead (2020). Replaced a decade-old H3C 7506 single-point-of-failure core with a redundant H3C 6800 stacked core serving 20+ online games and ~500 physical servers.\n- Executed a six-month phased migration and Python-automated renumbering of nearly 800 ACL rules, completing final cutover across 40 Gbps uplinks in ~20 minutes.\n",
+            "links": [
+                { "text": "View Project", "href": "https://allenhu31.github.io/work/data-center-core-network-modernization/" }
+            ],
+            "tags": ["Core Network", "H3C", "High Availability", "Python Automation"]
+        },
+        {
+            "image": "",
+            "category": "projects",
             "title": "Network Topology Archive",
             "bodyText": "- Original topology diagrams from IDC, CNLink, China Mobile Cloud, and Sky-Tech Cloud work periods.\n- Focus: real network architecture evidence and operational context.\n",
             "links": [

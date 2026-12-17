@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Data Center Core Network Modernization - Dongxu.Dev</title>
+  <style>
+    body {
+      font: 17px/1.65 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #263549;
+      background: #f4f7fa;
+      margin: 0;
+    }
+    main {
+      max-width: 950px;
+      margin: auto;
+      padding: 40px 24px 64px;
+    }
+    .back {
+      display: inline-flex;
+      margin-bottom: 24px;
+      color: #0b7a75;
+      font-weight: 700;
+      text-decoration: none;
+    }
+    .back:hover {
+      text-decoration: underline;
+      text-underline-offset: 0.2em;
+    }
+    h1 {
+      font-size: clamp(32px, 5vw, 50px);
+      line-height: 1.12;
+      color: #14273e;
+      margin: 10px 0 12px;
+    }
+    h2 {
+      color: #14273e;
+      margin-top: 35px;
+    }
+    small {
+      display: block;
+      color: #52677d;
+      letter-spacing: 0.04em;
+    }
+    .metrics {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(140px, 1fr));
+      gap: 12px;
+      margin-top: 20px;
+    }
+    .metric,
+    figure {
+      background: white;
+      border: 1px solid #dce4ec;
+      border-radius: 12px;
+      padding: 18px;
+      margin: 0;
+    }
+    figure {
+      margin: 20px 0;
+    }
+    .metric b {
+      display: block;
+      font-size: 28px;
+      color: #164e63;
+    }
+    img {
+      max-width: 100%;
+      height: auto;
+      display: block;
+      margin: auto;
+    }
+    figcaption {
+      font-size: 14px;
+      color: #52677d;
+      margin-top: 12px;
+    }
+    .rack {
+      max-height: 560px;
+    }
+    section {
+      margin: 25px 0;
+    }
+    footer {
+      font-size: 14px;
+      color: #52677d;
+      border-top: 1px solid #ccd6df;
+      padding-top: 20px;
+      margin-top: 32px;
+    }
+  </style>
+</head>
+<body>
+  <main>
+    <a class="back" href="../../#projects">&larr; Back to Projects &amp; Writing</a>
+    <small>SELECTED PROJECT / NETWORK ENGINEERING / 2020</small>
+    <h1>Data Center Core Network Modernization</h1>
+    <p>Kingsoft Seasun Games &middot; Project initiator and network technical co-lead</p>
+    <div class="metrics">
+      <div class="metric"><b>20+</b>Online games</div>
+      <div class="metric"><b>~500</b>Physical servers</div>
+      <div class="metric"><b>40 Gbps</b>Aggregate nominal uplink capacity</div>
+      <div class="metric"><b>~20 min</b>Final cutover interruption</div>
+    </div>
+
+    <h2>Challenge</h2>
+    <p>A legacy H3C 7506 had operated for over a decade and remained a single point of failure for the Internet-facing production network. Accumulated configuration complexity and congested fiber cabling increased operational risk. I proactively proposed a redesign to improve resilience and simplify maintenance.</p>
+    <figure>
+      <img class="rack" src="legacy-core-rack.jpg" alt="Original photograph of dense fiber cabling in the legacy core rack">
+      <figcaption>Original site photograph, December 2019 &mdash; legacy core rack and accumulated fiber cabling.</figcaption>
+    </figure>
+
+    <h2>Architecture and migration strategy</h2>
+    <p>I designed a phased transition to a redundant H3C 6800 stacked core. Over approximately six months, access and aggregation connections were migrated in game-related batches while the legacy core retained Internet routing and gateways. The new core temporarily served as an aggregation layer, separating physical migration from the final Layer 3 cutover.</p>
+    <figure>
+      <img src="migration-stages.svg" alt="Three simplified stages: legacy core, transitional aggregation, and redundant target core">
+      <figcaption>Sanitized conceptual reconstruction from the historical migration plan; not an exact production topology.</figcaption>
+    </figure>
+
+    <h2>Cutover engineering</h2>
+    <p>I prepared the cutover and rollback scripts, used Python to renumber nearly 800 ACL rules, and incorporated a week of pre-cutover link testing. The final transition covered four 10 Gbps ISP uplinks, approximately eight public network blocks, ten VLAN gateways, static routes and NQA/Track policies. The plan coordinated the ISP and internal application operations contacts, with network and application validation and rollback provisions.</p>
+
+    <h2>Outcome</h2>
+    <p>The redesign removed dependence on the legacy core as a single device and simplified the Internet traffic path. Based on my recollection, the final cutover caused approximately 20 minutes of service interruption. The phased approach reduced the scope of the final maintenance window.</p>
+    <p><b>Skills:</b> High availability &middot; Network architecture &middot; Production cutover &middot; Change management &middot; Python automation &middot; VLANs &middot; ACLs &middot; Static routing &middot; NQA/Track</p>
+
+    <footer>Historical project. Game count, server count and downtime are retrospective estimates. Exact stacking protocol configuration is not independently verified. Publish the original photograph and project details only with appropriate authorization.</footer>
+  </main>
+</body>
+</html>
